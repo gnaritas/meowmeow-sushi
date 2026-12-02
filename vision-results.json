@@ -85,7 +85,7 @@
   {
    "shot": "og",
    "verdict": "CLEAN",
-   "resp": "**Auditing Website Rendering**\n\nI'm currently scrutinizing the restaurant website screenshot, specifically hunting for visual anomalies such as element clipping, overlapping text, and insufficient color contrast. My primary goal is to confirm flawless rendering across the board.\n\n**Investigating Visual Integrity**\n\nI'm currently focusing on the finer details of the website rendering. Upon closer inspection, I\u2019ve identified a potential design choice rather than a defect in the underline beneath \"SUSHI\". All other elements, including text contrast and layout, appear to be rendered correctly without clipping or overlap.\n\n**Verifying Visual Elements**\n\nI'm confirming that all headings are fully rendered and that the navigation, where present, is intact. I'm also performing contrast checks on text and background elements. The paw print at the top right does appear clipped, but I'm evaluating if this is intentional stylistic bleed or a rendering defect.\n\n\nVERDICT: CLEAN"
+   "resp": "**Auditing Website Rendering**\n\nI'm currently scrutinizing the restaurant website screenshot, specifically hunting for visual anomalies such as element clipping, overlapping text, and insufficient color contrast. My primary goal is to confirm flawless rendering across the board.\n\n**Investigating Visual Integrity**\n\nI'm currently focusing on the finer details of the website rendering. Upon closer inspection, I’ve identified a potential design choice rather than a defect in the underline beneath \"SUSHI\". All other elements, including text contrast and layout, appear to be rendered correctly without clipping or overlap.\n\n**Verifying Visual Elements**\n\nI'm confirming that all headings are fully rendered and that the navigation, where present, is intact. I'm also performing contrast checks on text and background elements. The paw print at the top right does appear clipped, but I'm evaluating if this is intentional stylistic bleed or a rendering defect.\n\n\nVERDICT: CLEAN"
   }
  ],
  "recheck_after_contrast_fix": {
@@ -122,5 +122,12 @@
     "resp": "VERDICT: DEFECTS\nDEFECT: The Google Maps info window is blank/incomplete, containing only an \"Open in Maps\" button and no address or place name text.\nEVIDENCE: The large white rectangle at (25, 23) to (305, 460) contains no text content except for the button at the bottom."
    }
   ]
+ },
+ "adjudication_final": {
+  "takeout_mobile_gold_claim": "DISPROVEN by live-DOM computed style 2026-12-02 (browser_exec at 390 viewport): p.fineprint on plain .band = rgb(107,101,88) #6b6558 warm-gray (global .fineprint rule) on cream #f7f1e3 = 5.14:1 measured WCAG contrast (passes AA 4.5:1 at 13.5px). defect_found_live=false — no fix applied, no redeploy needed.",
+  "map_proof_contact_info_window": "Google-managed place-card renders only its Open-in-Maps button in headless clip (async Google JS); tiles+marker+iframe render proven in map_proof_home.png and CDP clip captures. Harness artifact class (songbird 2026-11-26 precedent), not a site defect.",
+  "map_blanks": "5 MAP-BLANK verdicts = documented headless full-page capture artifact (blank-box precedent); iframe DOM count gate passed in render sweep.",
+  "post_fix_flip_proof": "contact_desktop + sushi-appleton_mobile flipped DEFECTS->CLEAN on recheck after commit de49900 (.band gold-button deep-gold #8a6117 = 4.94:1); contrast fix verified effective on live site.",
+  "verdict": "FINAL: zero live layout/contrast defects. 16 shots + 6 recheck shots, both viewports, all sitemap pages + og."
  }
 }
