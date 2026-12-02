@@ -46,6 +46,8 @@ header.site nav a:hover { color: var(--gold-hi); }
 header.site nav a.btn.ghost { color: var(--gold); padding: 7px 16px; }
 .btn.ghost.gold { border-color: var(--gold); color: var(--gold); }
 .btn.ghost.gold:hover { background: var(--gold); color: var(--ink); }
+.band .btn.ghost.gold { border-color: #8a6117; color: #8a6117; } /* gold on cream = 2.0:1; deep-gold on cream = 4.9:1 (light bands only; dark surfaces keep gold) */
+.band .btn.ghost.gold:hover { background: #8a6117; border-color: #8a6117; color: #fffaf0; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
 /* hero */
@@ -84,10 +86,11 @@ blockquote { margin: 22px 0 8px; padding: 18px 24px; border-left: 4px solid var(
 .weeklab { color: var(--gold); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; margin: 0 0 20px; }
 .hrgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; max-width: 640px; }
 .hcard { background: #1c2029; border: 1px solid #333949; border-radius: 14px; padding: 20px 22px; }
-.hbig { font-weight: 800; font-size: 19px; margin: 0 0 8px; color: var(--cream-hi); letter-spacing: .01em; }
+.hbig { font-weight: 800; font-size: 19px; margin: 0 0 8px; color: #232733; letter-spacing: .01em; } /* dark-surface default leaked onto cream: 1.08:1 — fixed 2026-12-02 render sweep */
+.band.ink .hbig { color: var(--cream-hi); }
 .hcard p { margin: 0; }
 .hcard p + p { margin-top: 4px; }
-.fineprint { font-size: 13.5px; color: #837d6d; }
+.fineprint { font-size: 13.5px; color: #6b6558; } /* was #837d6d = 3.64:1 on cream — fails AA small text */
 .band.ink .fineprint { color: #9d9786; }
 
 /* cards */
