@@ -87,5 +87,40 @@
    "verdict": "CLEAN",
    "resp": "**Auditing Website Rendering**\n\nI'm currently scrutinizing the restaurant website screenshot, specifically hunting for visual anomalies such as element clipping, overlapping text, and insufficient color contrast. My primary goal is to confirm flawless rendering across the board.\n\n**Investigating Visual Integrity**\n\nI'm currently focusing on the finer details of the website rendering. Upon closer inspection, I\u2019ve identified a potential design choice rather than a defect in the underline beneath \"SUSHI\". All other elements, including text contrast and layout, appear to be rendered correctly without clipping or overlap.\n\n**Verifying Visual Elements**\n\nI'm confirming that all headings are fully rendered and that the navigation, where present, is intact. I'm also performing contrast checks on text and background elements. The paw print at the top right does appear clipped, but I'm evaluating if this is intentional stylistic bleed or a rendering defect.\n\n\nVERDICT: CLEAN"
   }
- ]
+ ],
+ "recheck_after_contrast_fix": {
+  "model": "google/gemini-3-flash-preview",
+  "shots": [
+   {
+    "shot": "contact_desktop",
+    "verdict": "CLEAN",
+    "resp": "VERDICT: CLEAN"
+   },
+   {
+    "shot": "contact_mobile",
+    "verdict": "MAP-BLANK",
+    "resp": "VERDICT: MAP-BLANK"
+   },
+   {
+    "shot": "sushi-appleton_mobile",
+    "verdict": "CLEAN",
+    "resp": "VERDICT: CLEAN"
+   },
+   {
+    "shot": "takeout-appleton_mobile",
+    "verdict": "DEFECTS",
+    "resp": "VERDICT: DEFECTS\n\nDEFECT: The body text block beginning with \"The current posted service window...\" uses a gold font on a cream background, which lacks sufficient contrast for readability.\nEVIDENCE: x480 y"
+   },
+   {
+    "shot": "index_desktop",
+    "verdict": "MAP-BLANK",
+    "resp": "VERDICT: MAP-BLANK"
+   },
+   {
+    "shot": "map_proof_contact",
+    "verdict": "DEFECTS",
+    "resp": "VERDICT: DEFECTS\nDEFECT: The Google Maps info window is blank/incomplete, containing only an \"Open in Maps\" button and no address or place name text.\nEVIDENCE: The large white rectangle at (25, 23) to (305, 460) contains no text content except for the button at the bottom."
+   }
+  ]
+ }
 }
